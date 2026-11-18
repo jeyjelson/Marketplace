@@ -28,25 +28,56 @@ Open <http://localhost:8000>. Override DB settings with `DB_HOST`, `DB_PORT`, `D
 
 ## Windows setup (XAMPP)
 
-1. Install [XAMPP](https://www.apachefriends.org) (PHP + MySQL) and [Git for Windows](https://git-scm.com/download/win).
-2. Clone the repo in Git Bash, or download the ZIP from GitHub and extract it:
-   ```bash
-   git clone https://github.com/jeyjelson/Marketplace.git
-   ```
-3. Open the XAMPP Control Panel and start **MySQL**.
-4. Open the **XAMPP Shell**, `cd` to the project folder, and run:
-   ```bash
-   mysql -u root < schema.sql
-   mysql -u root -e "CREATE USER IF NOT EXISTS 'market'@'localhost' IDENTIFIED BY 'market'; GRANT ALL ON marketplace.* TO 'market'@'localhost';"
-   php seed.php
-   ```
-5. Start the app and open <http://localhost:8000>:
-   ```bash
-   php -S localhost:8000 -t public
-   ```
+Follow these steps in order. It takes about 15 minutes.
 
-Notes: XAMPP's MySQL `root` user usually has no password. DB settings can be overridden with
-`DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASS`.
+### 1. Install the tools
+- **XAMPP** (gives you PHP and MySQL): <https://www.apachefriends.org>. Use the default install location, `C:\xampp`. You only need the **MySQL** and **PHP** parts; Apache is not used.
+- **Git for Windows**: <https://git-scm.com/download/win>. Accept the defaults.
+
+### 2. Get the code
+The repo is private, so you must be added as a collaborator and accept the invite email from GitHub first.
+
+**Option A: with Git.** Open **Git Bash** and run:
+```bash
+cd ~/Documents
+git clone https://github.com/jeyjelson/Marketplace.git
+```
+Sign in to GitHub in the browser window that pops up. The project is now in `Documents\Marketplace`.
+
+**Option B: ZIP, no Git needed.** On the GitHub repo page click **Code > Download ZIP**, then right-click the ZIP and **Extract All**. The folder is called `Marketplace-main`.
+
+### 3. Start MySQL
+Open the **XAMPP Control Panel** and click **Start** next to **MySQL**. Wait until the name turns green.
+
+### 4. Create the database and demo data
+In the XAMPP Control Panel click **Shell**. Go to the project folder (adjust the path to where you put it):
+```
+cd C:\Users\YOUR_NAME\Documents\Marketplace
+```
+Then run these three commands one at a time:
+```
+mysql -u root < schema.sql
+mysql -u root -e "CREATE USER IF NOT EXISTS 'market'@'localhost' IDENTIFIED BY 'market'; GRANT ALL ON marketplace.* TO 'market'@'localhost';"
+php seed.php
+```
+The last command prints the demo logins when it finishes.
+
+### 5. Run the app
+In the same Shell window:
+```
+php -S localhost:8000 -t public
+```
+Open <http://localhost:8000> in your browser and log in with a demo account below. If Windows Firewall asks, click **Allow**. Keep the Shell window open while you use the app; press `Ctrl+C` to stop it.
+
+Next time, just start MySQL in XAMPP, open the Shell, `cd` to the folder and run the `php -S` command again.
+
+### Troubleshooting
+- **`'php' is not recognized`**: you are not in the XAMPP Shell. Open it from the XAMPP Control Panel.
+- **`Can't connect to server on 'localhost'`**: MySQL is not running. Start it in the XAMPP Control Panel.
+- **MySQL won't start (port 3306 in use)**: another MySQL is running. Stop it, or stop its Windows service.
+- **`Access denied for user 'root'`**: XAMPP's root user normally has no password. If you set one, use `mysql -u root -p`.
+- **Reset the demo data**: run `php seed.php` again (or step 4 from the top to rebuild the database).
+- **Different DB settings**: override with the environment variables `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASS`.
 
 ## Demo logins (Linux and Windows)
 
