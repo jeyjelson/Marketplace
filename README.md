@@ -26,7 +26,29 @@ php -S localhost:8000 -t public
 
 Open <http://localhost:8000>. Override DB settings with `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASS`.
 
-## Demo logins
+## Windows setup (XAMPP)
+
+1. Install [XAMPP](https://www.apachefriends.org) (PHP + MySQL) and [Git for Windows](https://git-scm.com/download/win).
+2. Clone the repo in Git Bash, or download the ZIP from GitHub and extract it:
+   ```bash
+   git clone https://github.com/jeyjelson/Marketplace.git
+   ```
+3. Open the XAMPP Control Panel and start **MySQL**.
+4. Open the **XAMPP Shell**, `cd` to the project folder, and run:
+   ```bash
+   mysql -u root < schema.sql
+   mysql -u root -e "CREATE USER IF NOT EXISTS 'market'@'localhost' IDENTIFIED BY 'market'; GRANT ALL ON marketplace.* TO 'market'@'localhost';"
+   php seed.php
+   ```
+5. Start the app and open <http://localhost:8000>:
+   ```bash
+   php -S localhost:8000 -t public
+   ```
+
+Notes: XAMPP's MySQL `root` user usually has no password. DB settings can be overridden with
+`DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASS`.
+
+## Demo logins (Linux and Windows)
 
 | Role   | Email              | Password     |
 |--------|--------------------|--------------|
