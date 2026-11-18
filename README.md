@@ -28,13 +28,13 @@ Open <http://localhost:8000>. Override DB settings with `DB_HOST`, `DB_PORT`, `D
 
 ## Windows setup (XAMPP)
 
-Do the steps in order. Total time: about 15 minutes.
+Do the steps in order. Every command is a block you can copy and paste. Total time: about 15 minutes.
 
 **Step 1. Install XAMPP.** Download it from <https://www.apachefriends.org>, run the installer, and accept the defaults (it installs to `C:\xampp`).
 
 **Step 2. Install Git.** Download it from <https://git-scm.com/download/win>, run the installer, and accept the defaults.
 
-**Step 3. Download the project.** Open **Git Bash** (search for it in the Start menu) and run:
+**Step 3. Download the project.** Open **Git Bash** (search for it in the Start menu), then copy and paste:
 ```bash
 cd /c/
 git clone https://github.com/jeyjelson/Marketplace.git
@@ -45,34 +45,43 @@ A browser window opens asking you to sign in to GitHub. Sign in and approve. The
 
 **Step 4. Start MySQL.** Open the **XAMPP Control Panel** and click **Start** next to **MySQL**. Wait until it turns green.
 
-**Step 5. Open the XAMPP Shell.** In the XAMPP Control Panel click **Shell** (right-hand side). A black window opens. Go to the project:
+**Step 5. Open the XAMPP Shell.** In the XAMPP Control Panel click **Shell** (right-hand side). A black window opens.
+
+**Step 6. Set up the database.** Copy and paste this whole block into the Shell and press Enter. It goes to the project, creates the database and user, and loads the demo data:
 ```
 cd C:\Marketplace
-```
-
-**Step 6. Create the database.** Run these three commands one at a time:
-```
 mysql -u root < schema.sql
 mysql -u root -e "CREATE USER IF NOT EXISTS 'market'@'localhost' IDENTIFIED BY 'market'; GRANT ALL ON marketplace.* TO 'market'@'localhost';"
 php seed.php
 ```
-The last one prints the demo logins when it is done.
+When it finishes it prints the demo logins.
 
-**Step 7. Start the app.** In the same Shell window run:
+**Step 7. Start the app.** In the same Shell window, copy and paste:
 ```
 php -S localhost:8000 -t public
 ```
-If Windows Firewall asks, click **Allow**.
+If Windows Firewall asks, click **Allow**. Leave this window open while you use the app.
 
 **Step 8. Open it.** Go to <http://localhost:8000> in your browser and log in with a demo account below.
 
-To stop the app press `Ctrl+C` in the Shell. Next time, just repeat Steps 4, 5 (`cd C:\Marketplace`) and 7.
+**Next time:** start MySQL (Step 4), open the Shell (Step 5), then paste:
+```
+cd C:\Marketplace
+php -S localhost:8000 -t public
+```
+Press `Ctrl+C` in the Shell to stop the app.
+
+**Get the latest updates** (in Git Bash):
+```bash
+cd /c/Marketplace
+git pull
+```
 
 **Problems?**
 - `'php' is not recognized`: you are not in the XAMPP Shell (Step 5).
 - `Can't connect to server`: MySQL is not started (Step 4).
 - MySQL will not start: something else is using port 3306. Close other MySQL programs and try again.
-- Want fresh demo data: run `php seed.php` again.
+- Want fresh demo data: run `php seed.php` again in `C:\Marketplace`.
 - XAMPP's MySQL `root` user normally has no password. DB settings can be overridden with `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASS`.
 
 ## Demo logins (Linux and Windows)
