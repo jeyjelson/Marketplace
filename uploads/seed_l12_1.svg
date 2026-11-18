@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs><linearGradient id="g" x1="1" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#ea580c"/><stop offset="1" stop-color="#fb923c"/></linearGradient></defs>
+  <rect width="800" height="600" fill="url(#g)"/>
+  <circle cx="650" cy="110" r="150" fill="#fff" opacity=".12"/><circle cx="120" cy="540" r="190" fill="#fff" opacity=".10"/>
+  <text x="400" y="360" font-size="220" text-anchor="middle">🚲</text>
+</svg>
