@@ -169,3 +169,17 @@ CREATE TABLE reports (
     created_at  TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (reporter_id) REFERENCES users(id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
+
+-- v1: audit trail (who did what, when, from where)
+CREATE TABLE audit_log (
+    id         BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    user_id    INT UNSIGNED NULL,
+    actor      VARCHAR(160) NULL,
+    event      VARCHAR(60)  NOT NULL,
+    detail     VARCHAR(500) NULL,
+    ip         VARCHAR(45)  NULL,
+    INDEX idx_audit_time (created_at),
+    INDEX idx_audit_event (event),
+    INDEX idx_audit_user (user_id)
+) ENGINE=InnoDB;

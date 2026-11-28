@@ -10,14 +10,17 @@ if (is_post()) {
             case 'role':
                 if (in_array($_POST['role'] ?? '', ['buyer', 'seller', 'admin'], true)) {
                     user_set_role($id, $_POST['role']);
+                    audit('admin_user_role', "user #$id {$target['email']}: {$target['role']} -> {$_POST['role']}");
                     flash('success', "{$target['name']} is now a {$_POST['role']}.");
                 }
                 break;
             case 'toggle':
                 user_set_active($id, !$target['is_active']);
+                audit($target['is_active'] ? 'admin_user_disable' : 'admin_user_enable', "user #$id {$target['email']}");
                 flash('success', $target['is_active'] ? "{$target['name']} disabled." : "{$target['name']} enabled.");
                 break;
             case 'delete':
+                audit('admin_user_delete', "user #$id {$target['email']}");
                 user_delete($id);
                 flash('success', "{$target['name']} deleted.");
                 break;

@@ -9,6 +9,7 @@ session_start();
 
 require __DIR__ . '/helpers.php';
 require __DIR__ . '/auth.php';
+require __DIR__ . '/audit.php';
 require __DIR__ . '/db/connection.php';
 foreach (['users', 'categories', 'listings', 'reviews', 'cart', 'orders', 'messages', 'reports',
           'favourites', 'discounts', 'addresses'] as $m) {

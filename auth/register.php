@@ -22,6 +22,7 @@ if (is_post()) {
     if (!$errors) {
         $id = user_create($old['name'], $old['email'], $password, $old['role']);
         login_user($id);
+        audit('register', 'role=' . $old['role'], $id, $old['email']);
         flash('success', 'Welcome to Marketplace, ' . $old['name'] . '!');
         redirect($old['role'] === 'seller' ? '/seller/dashboard' : '/');
     }
