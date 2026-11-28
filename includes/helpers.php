@@ -66,19 +66,77 @@ function image_url(?string $file): string
     return $file ? '/uploads/' . rawurlencode($file) : '';
 }
 
+const UPLOAD_MAX_BYTES  = 5 * 1024 * 1024;   // 5 MB
+const UPLOAD_MAX_PIXELS = 6000;               // per side; guards against decompression bombs
+
+/**
+ * Verify $src really is a JPEG/PNG/GIF/WebP by its content (not its name), then decode it
+ * and write a freshly encoded copy to $dest-base. Re-encoding drops everything that is not
+ * pixel data (appended PHP/JS, EXIF/comment chunks, polyglot tricks).
+ * Returns the extension written ('jpg','png','gif','webp') or null if rejected.
+ */
+function sanitize_image(string $src, string $destBase): ?string
+{
+    if (!function_exists('imagecreatefromstring')) {
+        error_log('sanitize_image: PHP GD extension missing, refusing upload');
+        return null;                                   // fail closed
+    }
+    $size = @filesize($src);
+    if ($size === false || $size < 12 || $size > UPLOAD_MAX_BYTES) {
+        return null;
+    }
+    $finfo = new finfo(FILEINFO_MIME_TYPE);
+    $mime = $finfo->file($src);
+    $map = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/gif' => 'gif', 'image/webp' => 'webp'];
+    if (!isset($map[$mime])) {
+        return null;
+    }
+    $info = @getimagesize($src);                       // second, independent check of the header
+    if (!$info || $info['mime'] !== $mime || $info[0] < 1 || $info[1] < 1
+        || $info[0] > UPLOAD_MAX_PIXELS || $info[1] > UPLOAD_MAX_PIXELS) {
+        return null;
+    }
+    $img = @imagecreatefromstring((string)file_get_contents($src));
+    if ($img === false) {
+        return null;                                   // not decodable as a real image
+    }
+    $ext = $map[$mime];
+    $dest = "$destBase.$ext";
+    $ok = false;
+    switch ($ext) {
+        case 'jpg':
+            $ok = imagejpeg($img, $dest, 88);
+            break;
+        case 'png':
+            imagesavealpha($img, true);
+            $ok = imagepng($img, $dest, 6);
+            break;
+        case 'gif':
+            $ok = imagegif($img, $dest);               // animated GIFs keep only the first frame
+            break;
+        case 'webp':
+            imagesavealpha($img, true);
+            $ok = imagewebp($img, $dest, 88);
+            break;
+    }
+    imagedestroy($img);
+    if (!$ok) {
+        @unlink($dest);
+        return null;
+    }
+    @chmod($dest, 0644);
+    return $ext;
+}
+
 /** Save an uploaded image; returns stored filename or null. */
 function save_image(array $file): ?string
 {
-    if (($file['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK) {
+    if (($file['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK || !is_uploaded_file($file['tmp_name'])) {
         return null;
     }
-    $ext = strtolower(pathinfo($file['name'], PATHINFO_EXTENSION));
-    if (!in_array($ext, ['jpg', 'jpeg', 'png', 'gif', 'webp'], true)) {
-        return null;
-    }
-    $name = bin2hex(random_bytes(8)) . '.' . $ext;
-    $dest = $GLOBALS['config']['upload_dir'] . '/' . $name;
-    return move_uploaded_file($file['tmp_name'], $dest) ? $name : null;
+    $base = bin2hex(random_bytes(16));                 // name is ours; the client's filename is ignored
+    $ext = sanitize_image($file['tmp_name'], $GLOBALS['config']['upload_dir'] . '/' . $base);
+    return $ext ? "$base.$ext" : null;
 }
 
 /** Normalise a multi-file input ($_FILES['photos']) into a list of single files. */

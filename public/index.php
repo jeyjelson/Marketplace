@@ -14,6 +14,8 @@ if (preg_match('#^/(assets|uploads)/#', $path)) {
                   'gif' => 'image/gif', 'webp' => 'image/webp'];
         $ext = strtolower(pathinfo($file, PATHINFO_EXTENSION));
         header('Content-Type: ' . ($types[$ext] ?? 'application/octet-stream'));
+        header('X-Content-Type-Options: nosniff');
+        header("Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; sandbox");
         readfile($file);
         exit;
     }
