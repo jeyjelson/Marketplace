@@ -11,8 +11,8 @@
       <?php if ($l['featured']): ?><span class="badge badge-featured">★ Featured</span><?php endif; ?></td>
     <td class="actions">
       <a class="btn btn-sm" href="/listing/edit?id=<?= (int)$l['id'] ?>">Edit</a>
-      <form method="post" action="/admin/listings/feature" class="inline"><input type="hidden" name="id" value="<?= (int)$l['id'] ?>"><button class="btn btn-sm"><?= $l['featured'] ? 'Unfeature' : 'Feature' ?></button></form>
-      <form method="post" action="/listing/delete" class="inline" onsubmit="return confirm('Delete this listing?')"><input type="hidden" name="id" value="<?= (int)$l['id'] ?>"><button class="btn btn-sm btn-danger">Delete</button></form>
+      <form method="post" action="/admin/listings/feature" class="inline"><?= csrf_field() ?><input type="hidden" name="id" value="<?= (int)$l['id'] ?>"><button class="btn btn-sm"><?= $l['featured'] ? 'Unfeature' : 'Feature' ?></button></form>
+      <form method="post" action="/listing/delete" class="inline" onsubmit="return confirm('Delete this listing?')"><?= csrf_field() ?><input type="hidden" name="id" value="<?= (int)$l['id'] ?>"><button class="btn btn-sm btn-danger">Delete</button></form>
     </td>
   </tr>
   <?php endforeach; ?>

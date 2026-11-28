@@ -1,7 +1,7 @@
 <div class="narrow">
   <h1>Your profile</h1>
   <?php foreach ($errors as $err): ?><div class="alert alert-error"><?= e($err) ?></div><?php endforeach; ?>
-  <form method="post" enctype="multipart/form-data" class="panel form">
+  <form method="post" enctype="multipart/form-data" class="panel form"><?= csrf_field() ?>
     <div class="profile-head">
       <?php partial('avatar', ['u' => $user, 'size' => 88]); ?>
       <div>

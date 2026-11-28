@@ -3,7 +3,7 @@
     <h1>Welcome back</h1>
     <p class="muted">Log in to buy, sell and chat.</p>
     <?php if ($error): ?><div class="alert alert-error"><?= e($error) ?></div><?php endif; ?>
-    <form method="post" class="form">
+    <form method="post" class="form"><?= csrf_field() ?>
       <input type="hidden" name="next" value="<?= e($next) ?>">
       <label>Email<input type="email" name="email" value="<?= e($email) ?>" required autofocus></label>
       <label>Password<input type="password" name="password" required></label>

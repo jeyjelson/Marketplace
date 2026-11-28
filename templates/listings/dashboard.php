@@ -17,7 +17,7 @@
     <td><span class="badge <?= $l['status'] === 'sold' ? 'badge-sold' : 'badge-ok' ?>"><?= e($l['status']) ?></span></td>
     <td class="actions">
       <a class="btn btn-sm" href="/listing/edit?id=<?= (int)$l['id'] ?>">Edit</a>
-      <form method="post" action="/listing/delete" class="inline" onsubmit="return confirm('Delete this listing?')"><input type="hidden" name="id" value="<?= (int)$l['id'] ?>"><button class="btn btn-sm btn-danger">Delete</button></form>
+      <form method="post" action="/listing/delete" class="inline" onsubmit="return confirm('Delete this listing?')"><?= csrf_field() ?><input type="hidden" name="id" value="<?= (int)$l['id'] ?>"><button class="btn btn-sm btn-danger">Delete</button></form>
     </td>
   </tr>
   <?php endforeach; ?>
@@ -33,7 +33,7 @@
     <td>#<?= (int)$s['order_id'] ?></td><td><?= e($s['title']) ?></td><td><?= (int)$s['quantity'] ?></td>
     <td><?= money($s['price'] * $s['quantity']) ?></td><td><?= e($s['buyer_name']) ?></td><td><?= nice_date($s['created_at']) ?></td>
     <td>
-      <form method="post" action="/order/status" class="inline">
+      <form method="post" action="/order/status" class="inline"><?= csrf_field() ?>
         <input type="hidden" name="order_id" value="<?= (int)$s['order_id'] ?>">
         <select name="status" onchange="this.form.submit()">
           <?php foreach (['placed', 'shipped', 'completed'] as $st): ?><option <?= $s['status'] === $st ? 'selected' : '' ?>><?= $st ?></option><?php endforeach; ?>

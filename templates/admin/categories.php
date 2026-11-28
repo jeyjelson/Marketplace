@@ -3,7 +3,7 @@
 
 <div class="panel">
   <h2 class="no-mt">New category</h2>
-  <form method="post" class="form">
+  <form method="post" class="form"><?= csrf_field() ?>
     <input type="hidden" name="action" value="create">
     <div class="row">
       <label>Name<input name="name" required></label>
@@ -16,7 +16,7 @@
 <div class="panel">
   <h2 class="no-mt">Existing categories</h2>
   <?php foreach ($categories as $c): ?>
-    <form method="post" class="address-row">
+    <form method="post" class="address-row"><?= csrf_field() ?>
       <input type="hidden" name="action" value="update"><input type="hidden" name="id" value="<?= (int)$c['id'] ?>">
       <div class="cat-fields">
         <input name="icon" value="<?= e($c['icon']) ?>" class="cat-icon" maxlength="8">
@@ -28,7 +28,7 @@
       </div>
     </form>
     <?php if ((int)$c['listing_count'] === 0): ?>
-      <form method="post" class="inline" style="margin:-10px 0 14px" onsubmit="return confirm('Delete this category?')">
+      <form method="post" class="inline" style="margin:-10px 0 14px" onsubmit="return confirm('Delete this category?')"><?= csrf_field() ?>
         <input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="<?= (int)$c['id'] ?>">
         <button class="btn btn-sm btn-danger">Delete</button>
       </form>

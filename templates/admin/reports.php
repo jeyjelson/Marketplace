@@ -11,7 +11,7 @@
     <td><span class="badge <?= $r['status'] === 'open' ? 'badge-warn' : 'badge-ok' ?>"><?= e($r['status']) ?></span></td>
     <td class="actions">
       <?php if ($r['status'] === 'open'): ?>
-      <form method="post" class="inline"><input type="hidden" name="report_id" value="<?= (int)$r['id'] ?>">
+      <form method="post" class="inline"><?= csrf_field() ?><input type="hidden" name="report_id" value="<?= (int)$r['id'] ?>">
         <button name="action" value="remove" class="btn btn-sm btn-danger" onclick="return confirm('Remove this content?')">Remove content</button>
         <button name="action" value="dismiss" class="btn btn-sm">Dismiss</button></form>
       <?php endif; ?>

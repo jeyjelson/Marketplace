@@ -110,3 +110,30 @@ function stars(float $r): string
     $full = (int)round($r);
     return str_repeat('★', $full) . str_repeat('☆', 5 - $full);
 }
+
+/** Per-session CSRF token (created on first use). */
+function csrf_token(): string
+{
+    if (empty($_SESSION['csrf'])) {
+        $_SESSION['csrf'] = bin2hex(random_bytes(32));
+    }
+    return $_SESSION['csrf'];
+}
+
+/** Hidden input to place inside every state-changing form. */
+function csrf_field(): string
+{
+    return '<input type="hidden" name="csrf_token" value="' . e(csrf_token()) . '">';
+}
+
+/** Reject any POST whose token is missing or does not match the session's. */
+function csrf_verify(): void
+{
+    $sent = $_POST['csrf_token'] ?? '';
+    $real = $_SESSION['csrf'] ?? '';
+    if (!is_string($sent) || $real === '' || !hash_equals($real, $sent)) {
+        http_response_code(403);
+        render('403', ['title' => 'Forbidden']);
+        exit;
+    }
+}

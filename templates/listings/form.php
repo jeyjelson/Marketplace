@@ -1,7 +1,7 @@
 <div class="narrow">
   <h1><?= e($heading) ?></h1>
   <?php foreach ($errors as $err): ?><div class="alert alert-error"><?= e($err) ?></div><?php endforeach; ?>
-  <form method="post" enctype="multipart/form-data" class="panel form">
+  <form method="post" enctype="multipart/form-data" class="panel form"><?= csrf_field() ?>
     <label>Title<input name="title" value="<?= e($listing['title']) ?>" required></label>
     <div class="row">
       <label>Category

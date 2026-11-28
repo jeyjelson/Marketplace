@@ -14,7 +14,7 @@
     <?php endforeach; ?>
     <div id="end"></div>
   </div>
-  <form method="post" class="chat-form">
+  <form method="post" class="chat-form"><?= csrf_field() ?>
     <textarea name="body" rows="2" placeholder="Write a message…" required></textarea>
     <button class="btn btn-primary">Send</button>
   </form>

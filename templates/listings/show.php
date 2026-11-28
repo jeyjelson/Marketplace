@@ -29,17 +29,17 @@
     <?php if ($listing['review_count']): ?><div class="rating"><?= stars((float)$listing['avg_rating']) ?> <?= e($listing['avg_rating']) ?> <span class="muted">(<?= (int)$listing['review_count'] ?> reviews)</span></div><?php endif; ?>
 
     <?php if ($isBuyer && !$mine && $listing['status'] === 'active'): ?>
-      <form method="post" action="/cart/add" class="buy-actions">
+      <form method="post" action="/cart/add" class="buy-actions"><?= csrf_field() ?>
         <input type="hidden" name="listing_id" value="<?= (int)$listing['id'] ?>">
         <input type="number" name="quantity" value="1" min="1" max="<?= (int)$listing['quantity'] ?>" class="qty">
         <button class="btn btn-primary grow">Add to cart</button>
       </form>
       <div class="buy-actions">
-        <form method="post" action="/messages/start" class="grow">
+        <form method="post" action="/messages/start" class="grow"><?= csrf_field() ?>
           <input type="hidden" name="listing_id" value="<?= (int)$listing['id'] ?>">
           <button class="btn btn-block">💬 Message seller</button>
         </form>
-        <form method="post" action="/favourites/toggle">
+        <form method="post" action="/favourites/toggle"><?= csrf_field() ?>
           <input type="hidden" name="listing_id" value="<?= (int)$listing['id'] ?>">
           <input type="hidden" name="back" value="/listing?id=<?= (int)$listing['id'] ?>">
           <button class="btn" title="<?= $isFav ? 'Remove from favourites' : 'Add to favourites' ?>"><?= $isFav ? '♥' : '♡' ?></button>
@@ -52,7 +52,7 @@
     <?php if ($canManage): ?>
       <div class="manage">
         <a class="btn btn-sm" href="/listing/edit?id=<?= (int)$listing['id'] ?>">Edit</a>
-        <form method="post" action="/listing/delete" class="inline" onsubmit="return confirm('Delete this listing?')">
+        <form method="post" action="/listing/delete" class="inline" onsubmit="return confirm('Delete this listing?')"><?= csrf_field() ?>
           <input type="hidden" name="id" value="<?= (int)$listing['id'] ?>">
           <button class="btn btn-sm btn-danger">Delete</button>
         </form>
@@ -67,7 +67,7 @@
     <?php if ($me && !$mine): ?>
       <details class="report">
         <summary>🚩 Report listing</summary>
-        <form method="post" action="/report" class="form">
+        <form method="post" action="/report" class="form"><?= csrf_field() ?>
           <input type="hidden" name="target_type" value="listing"><input type="hidden" name="target_id" value="<?= (int)$listing['id'] ?>">
           <textarea name="reason" rows="2" placeholder="What's wrong with this listing?" required></textarea>
           <button class="btn btn-sm">Send report</button>
@@ -85,7 +85,7 @@
 <section class="panel" id="reviews">
   <h2>Reviews</h2>
   <?php if ($isBuyer && !$mine): ?>
-    <form method="post" action="/review" class="form review-form">
+    <form method="post" action="/review" class="form review-form"><?= csrf_field() ?>
       <input type="hidden" name="listing_id" value="<?= (int)$listing['id'] ?>">
       <div class="inline">
         <label>Rating
@@ -107,7 +107,7 @@
         <p><?= nl2br(e($r['body'])) ?></p>
         <?php if ($me && (int)$me['id'] !== (int)$r['user_id']): ?>
           <details class="report small"><summary>Report</summary>
-            <form method="post" action="/report" class="inline-form">
+            <form method="post" action="/report" class="inline-form"><?= csrf_field() ?>
               <input type="hidden" name="target_type" value="review"><input type="hidden" name="target_id" value="<?= (int)$r['id'] ?>">
               <input name="reason" placeholder="Reason" required><button class="btn btn-sm">Send</button>
             </form>

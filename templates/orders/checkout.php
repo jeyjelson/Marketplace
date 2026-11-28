@@ -4,7 +4,7 @@
 <?php if (!$items): ?>
   <div class="empty"><p>Your cart is empty.</p><a class="btn btn-primary" href="/">Browse listings</a></div>
 <?php else: ?>
-<form method="post" action="/checkout" class="cart-layout">
+<form method="post" action="/checkout" class="cart-layout"><?= csrf_field() ?>
   <div class="panel form">
     <h2 class="no-mt">Shipping address</h2>
     <?php if ($addresses): ?>

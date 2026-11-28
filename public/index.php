@@ -80,6 +80,9 @@ if (!isset($routes[$path])) {
     not_found();
 }
 [$file, $roles] = $routes[$path];
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    csrf_verify();   // every state-changing request must carry the session's token
+}
 if ($roles !== null) {
     require_role(...$roles);
 }

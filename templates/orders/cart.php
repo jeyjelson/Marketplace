@@ -10,7 +10,7 @@
       <div class="grow">
         <a class="strong" href="/listing?id=<?= (int)$i['id'] ?>"><?= e($i['title']) ?></a>
         <div class="muted small">Sold by <?= e($i['seller_name']) ?> · <?= (int)$i['quantity'] ?> in stock</div>
-        <form method="post" action="/cart/update" class="inline">
+        <form method="post" action="/cart/update" class="inline"><?= csrf_field() ?>
           <input type="hidden" name="listing_id" value="<?= (int)$i['id'] ?>">
           <input type="number" class="qty" name="quantity" min="0" max="<?= (int)$i['quantity'] ?>" value="<?= (int)$i['cart_qty'] ?>">
           <button class="btn btn-sm">Update</button>
@@ -18,7 +18,7 @@
       </div>
       <div class="right">
         <div class="strong"><?= money($i['price'] * $i['cart_qty']) ?></div>
-        <form method="post" action="/cart/remove"><input type="hidden" name="listing_id" value="<?= (int)$i['id'] ?>"><button class="link-btn">Remove</button></form>
+        <form method="post" action="/cart/remove"><?= csrf_field() ?><input type="hidden" name="listing_id" value="<?= (int)$i['id'] ?>"><button class="link-btn">Remove</button></form>
       </div>
     </div>
     <?php endforeach; ?>

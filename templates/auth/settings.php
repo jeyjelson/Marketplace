@@ -9,7 +9,7 @@
 
   <div class="panel">
     <h2 class="no-mt">Change password</h2>
-    <form method="post" action="/settings/password" class="form">
+    <form method="post" action="/settings/password" class="form"><?= csrf_field() ?>
       <label>Current password<input type="password" name="current_password" required></label>
       <label>New password<input type="password" name="new_password" minlength="8" required></label>
       <button class="btn btn-primary">Update password</button>
@@ -27,15 +27,15 @@
         </div>
         <div class="actions">
           <?php if (!$a['is_default']): ?>
-            <form method="post" action="/settings/address/default" class="inline"><input type="hidden" name="id" value="<?= (int)$a['id'] ?>"><button class="btn btn-sm">Make default</button></form>
+            <form method="post" action="/settings/address/default" class="inline"><?= csrf_field() ?><input type="hidden" name="id" value="<?= (int)$a['id'] ?>"><button class="btn btn-sm">Make default</button></form>
           <?php endif; ?>
-          <form method="post" action="/settings/address/delete" class="inline" onsubmit="return confirm('Remove this address?')"><input type="hidden" name="id" value="<?= (int)$a['id'] ?>"><button class="btn btn-sm btn-danger">Remove</button></form>
+          <form method="post" action="/settings/address/delete" class="inline" onsubmit="return confirm('Remove this address?')"><?= csrf_field() ?><input type="hidden" name="id" value="<?= (int)$a['id'] ?>"><button class="btn btn-sm btn-danger">Remove</button></form>
         </div>
       </div>
     <?php endforeach; ?>
 
     <h3>Add an address</h3>
-    <form method="post" action="/settings/address/add" class="form">
+    <form method="post" action="/settings/address/add" class="form"><?= csrf_field() ?>
       <div class="row">
         <label>Label<input name="label" placeholder="Home" value="Home"></label>
       </div>
