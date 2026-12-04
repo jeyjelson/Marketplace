@@ -71,8 +71,8 @@ const UPLOAD_MAX_PIXELS = 6000;               // per side; guards against decomp
 
 /**
  * Verify $src really is a JPEG/PNG/GIF/WebP by its content (not its name), then decode it
- * and write a freshly encoded copy to $dest-base. Re-encoding drops everything that is not
- * pixel data (appended PHP/JS, EXIF/comment chunks, polyglot tricks).
+ * and write a freshly encoded copy to $dest-base. Files containing script markers (<?php, <script)
+ * are rejected outright; re-encoding then drops everything that is not pixel data.
  * Returns the extension written ('jpg','png','gif','webp') or null if rejected.
  */
 function sanitize_image(string $src, string $destBase): ?string
@@ -96,7 +96,13 @@ function sanitize_image(string $src, string $destBase): ?string
         || $info[0] > UPLOAD_MAX_PIXELS || $info[1] > UPLOAD_MAX_PIXELS) {
         return null;
     }
-    $img = @imagecreatefromstring((string)file_get_contents($src));
+    $raw = (string)file_get_contents($src);
+    // Reject (don't clean) anything carrying server-side script markers, even inside a valid image.
+    if (preg_match('/<\?php|<script/i', $raw)) {
+        return null;
+    }
+    $img = @imagecreatefromstring($raw);
+    unset($raw);
     if ($img === false) {
         return null;                                   // not decodable as a real image
     }
@@ -132,6 +138,10 @@ function sanitize_image(string $src, string $destBase): ?string
 function save_image(array $file): ?string
 {
     if (($file['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK || !is_uploaded_file($file['tmp_name'])) {
+        return null;
+    }
+    // Reject executable-looking names outright (shell.php, a.php.jpg, x.phtml, ...).
+    if (isset($file['name']) && preg_match('/\.(php\d?|phtml|phar|pht|phps|inc|cgi|pl|py|sh|asp|aspx|jsp)(\.|$)/i', (string)$file['name'])) {
         return null;
     }
     $base = bin2hex(random_bytes(16));                 // name is ours; the client's filename is ignored
